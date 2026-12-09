@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Primes, Zeta, and the Riemann Hypothesis</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="deck">
+    <header class="top">
+      <span>Primes and the Riemann Hypothesis</span>
+      <span id="counter" aria-live="polite">1 / 24</span>
+    </header>
+
+    <main id="slides">
+      <section class="slide title-slide active">
+        <svg class="title-motif" viewBox="0 0 520 520" aria-hidden="true" focusable="false">
+          <g fill="none" stroke="#71819b" stroke-width="1">
+            <path d="M70 260H470 M270 60V460" opacity=".28"></path>
+            <circle cx="270" cy="260" r="95" opacity=".16"></circle>
+            <circle cx="270" cy="260" r="165" opacity=".12"></circle>
+            <path d="M150 80V440 M390 80V440 M90 140H450 M90 380H450" opacity=".10"></path>
+          </g>
+          <path d="M90 365 C145 420 233 420 285 375 C334 333 337 268 306 231 C275 195 222 201 201 235 C182 267 198 307 228 318 C257 328 283 313 288 291 C293 268 279 252 265 253" fill="none" stroke="#c8b3f1" stroke-width="2" opacity=".38"></path>
+          <g fill="#8ee3cf">
+            <circle cx="270" cy="140" r="3" opacity=".5"></circle>
+            <circle cx="270" cy="199" r="4" opacity=".65"></circle>
+            <circle cx="270" cy="260" r="4.5" opacity=".8"></circle>
+            <circle cx="270" cy="323" r="4" opacity=".65"></circle>
+            <circle cx="270" cy="380" r="3" opacity=".5"></circle>
+          </g>
+          <circle cx="270" cy="260" r="13" fill="none" stroke="#8ee3cf" opacity=".3"></circle>
+        </svg>
+        <div class="title-content">
+          <h1>
+            <span class="title-primary">The Riemann Hypothesis:</span>
+            <span class="title-question">Have We Just Solved the Mystery of the Primes?</span>
+          </h1>
+          <div class="title-meta">
+            <div class="title-presenter">Gabriel Dorfsman-Hopkins</div>
+            <div>SLU Q-Club <span aria-hidden="true">·</span> December 10, 2026</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide ai-note-slide">
+        <h2>A note on AI, mathematics, and this talk</h2>
+        <div class="ai-note-sections">
+          <article class="ai-note-section ai-note-news">
+            <h3>The news</h3>
+            <p>A proof of the Riemann Hypothesis was recently announced by mathematician Levent Alpöge, working with Anthropic's Claude.</p>
+            <p>The proof has been formally verified using Lean, but its mathematical ideas are not yet fully understood by human mathematicians.</p>
+          </article>
+          <article class="ai-note-section ai-note-presentation">
+            <h3>This presentation</h3>
+            <p>GitHub Copilot was used to assist with the implementation of interactive visualizations and animations.</p>
+            <p>The mathematical content, narrative, and interpretation (and any mistakes) are my own.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="slide">
+        <div class="eyebrow">A mathematical mystery</div>
+        <h1>Where are the primes?</h1>
+        <p>Let's take a visual journey from prime numbers to the Riemann Hypothesis.</p>
+        <div class="visual opening-visual">
+          <canvas id="primeLine" aria-label="Animated number line revealing prime numbers from 1 to 2,000"></canvas>
+        </div>
+      </section>
+
+      <section class="slide">
+        <div class="eyebrow">Act I · The primes</div>
+        <h2>Counting primes</h2>
+        <div class="equation"><math><mi>π</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mtext>number of primes</mtext><mo>≤</mo><mi>x</mi></math></div>
+        <p>The prime-counting function climbs by one whenever we encounter a prime.</p>
+        <div class="visual">
+          <canvas id="primeChart" aria-label="Animated staircase graph of the prime-counting function, rising by one at each prime"></canvas>
+          <div class="staircase-controls" aria-label="Prime-counting animation controls">
+            <button id="staircaseReplay" type="button">Replay</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide">
+        <div class="eyebrow">Act I · The primes</div>
+        <h2>Gauss' surprisingly good prediction</h2>
+        <div class="equation"><math displaystyle="true"><mi>π</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>≈</mo><mi mathvariant="normal">Li</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mi>x</mi></msubsup><mfrac><mrow><mi>d</mi><mi>t</mi></mrow><mrow><mi mathvariant="normal">log</mi><mspace width="0.17em"/><mi>t</mi></mrow></mfrac></math></div>
+        <p>Gauss conjectured that the logarithmic integral gives a smooth approximation to the number of primes.</p>
+        <div class="visual">
+          <canvas id="predictionChart" aria-label="Animated prime-counting staircase and logarithmic integral curve, plotted from x equals 2"></canvas>
+          <div class="staircase-controls" aria-label="Prime-counting prediction animation controls">
+            <button id="predictionReplay" type="button">Replay</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide">
+        <div class="eyebrow">Act I · The primes</div>
+        <h2>From primes to zeta</h2>
+        <p>Riemann tried to prove Gauss' conjecture using a function studied earlier by Euler.</p>
+        <div class="visual zeta-introduction">
+          <div class="zeta-formula"><math displaystyle="true"><mi>ζ</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo><munderover><mo>∑</mo><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow><mo>∞</mo></munderover><mfrac><mn>1</mn><msup><mi>n</mi><mi>s</mi></msup></mfrac></math></div>
+        </div>
+      </section>
+
+      <section class="slide series-slide">
+        <div class="eyebrow">Interlude · Infinite sums</div>
+        <h2>A geometric series</h2>
+        <div class="equation"><math displaystyle="true"><mn data-series-term>1</mn><mo>+</mo><mfrac data-series-term><mn>1</mn><mn>2</mn></mfrac><mo>+</mo><mfrac data-series-term><mn>1</mn><mn>4</mn></mfrac><mo>+</mo><mfrac data-series-term><mn>1</mn><mn>8</mn></mfrac><mo>+</mo><mo>⋯</mo><mo>=</mo><mn>2</mn></math></div>
+        <div class="visual">
+          <canvas id="geometricSeries" aria-label="Successive rectangles of areas 1, 1/2, 1/4, and so on fill a fixed 1 by 2 rectangle"></canvas>
+          <div class="staircase-controls" aria-label="Geometric series animation controls">
+            <button type="button" data-series-action="replay">Replay</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide series-slide">
+        <div class="eyebrow">Interlude · Infinite sums</div>
+        <h2>The harmonic series</h2>
+        <div class="equation"><math displaystyle="true"><mn data-series-term>1</mn><mo>+</mo><mfrac data-series-term><mn>1</mn><mn>2</mn></mfrac><mo>+</mo><mfrac data-series-term><mn>1</mn><mn>3</mn></mfrac><mo>+</mo><mfrac data-series-term><mn>1</mn><mn>4</mn></mfrac><mo>+</mo><mo>⋯</mo><mo>=</mo><mo>∞</mo></math></div>
+        <div class="visual">
+          <canvas id="harmonicSeries" aria-label="Equal-width bars of heights 1/n, grouped by powers of 2, and their accumulated areas"></canvas>
+          <div class="staircase-controls" aria-label="Harmonic series animation controls">
+            <button type="button" data-series-action="replay">Replay</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide series-slide">
+        <div class="eyebrow">Interlude · Infinite sums</div>
+        <h2>The sum of reciprocal squares</h2>
+        <div class="equation"><math displaystyle="true"><mn data-series-term>1</mn><mo>+</mo><mfrac data-series-term><mn>1</mn><msup><mn>2</mn><mn>2</mn></msup></mfrac><mo>+</mo><mfrac data-series-term><mn>1</mn><msup><mn>3</mn><mn>2</mn></msup></mfrac><mo>+</mo><mfrac data-series-term><mn>1</mn><msup><mn>4</mn><mn>2</mn></msup></mfrac><mo>+</mo><mo>⋯</mo><mo>=</mo><mfrac><msup><mi>π</mi><mn>2</mn></msup><mn>6</mn></mfrac></math></div>
+        <div class="visual">
+          <canvas id="squareSeries" aria-label="Reciprocal-square partial sums approach a finite limit"></canvas>
+          <div class="staircase-controls" aria-label="Reciprocal-square series animation controls">
+            <button type="button" data-series-action="replay">Replay</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide series-slide">
+        <div class="eyebrow">Interlude · Infinite sums</div>
+        <h2>What about the primes?</h2>
+        <div class="equation"><math displaystyle="true"><munder><mo>∑</mo><mrow><mi>p</mi><mspace width="0.2em"/><mtext>prime</mtext></mrow></munder><mfrac><mn>1</mn><mi>p</mi></mfrac><mo>=</mo><mfrac data-series-term><mn>1</mn><mn>2</mn></mfrac><mo>+</mo><mfrac data-series-term><mn>1</mn><mn>3</mn></mfrac><mo>+</mo><mfrac data-series-term><mn>1</mn><mn>5</mn></mfrac><mo>+</mo><mfrac data-series-term><mn>1</mn><mn>7</mn></mfrac><mo>+</mo><mo>⋯</mo></math></div>
+        <div class="visual">
+          <canvas id="primeSeries" aria-label="Reciprocal primes through 1/19, followed by continued slow growth"></canvas>
+          <div class="staircase-controls" aria-label="Reciprocal-prime series animation controls">
+            <button type="button" data-series-action="replay">Replay</button>
+          </div>
+        </div>
+        <p class="series-question">Does this keep growing, or does it settle down?</p>
+      </section>
+
+      <section class="slide series-slide">
+        <div class="eyebrow">Act II · The Zeta Function</div>
+        <h2>The Riemann zeta function</h2>
+        <div class="equation" id="realZetaEquation">
+          <span id="zetaLiveSeries"><math displaystyle="true"><mi>ζ</mi><mo stretchy="false">(</mo><mn data-zeta-exponent>1.100</mn><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><msup><mn>1</mn><mn data-zeta-exponent>1.100</mn></msup></mfrac><mo>+</mo><mfrac><mn>1</mn><msup><mn>2</mn><mn data-zeta-exponent>1.100</mn></msup></mfrac><mo>+</mo><mfrac><mn>1</mn><msup><mn>3</mn><mn data-zeta-exponent>1.100</mn></msup></mfrac><mo>+</mo><mo>⋯</mo></math><span id="zetaAtTwo" hidden> <math displaystyle="true"><mo>=</mo><mfrac><msup><mi>π</mi><mn>2</mn></msup><mn>6</mn></mfrac></math></span><span id="zetaAtFour" hidden> <math displaystyle="true"><mo>=</mo><mfrac><msup><mi>π</mi><mn>4</mn></msup><mn>90</mn></mfrac></math></span></span>
+          <span id="zetaHarmonicSeries" hidden><math displaystyle="true"><mn>1</mn><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>+</mo><mfrac><mn>1</mn><mn>3</mn></mfrac><mo>+</mo><mo>⋯</mo><mo>=</mo><mo>∞</mo></math></span>
+        </div>
+        <div class="visual">
+          <canvas id="realZeta" aria-label="Graph of zeta for real s greater than 1, with a moving point and input and output guides. The series diverges at 1; special points are 2, pi squared over 6 and 4, pi to the fourth over 90."></canvas>
+          <div class="staircase-controls" aria-label="Real zeta animation controls">
+            <button type="button" data-series-action="replay">Replay</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide series-slide">
+        <div class="eyebrow">Act II · The Zeta Function</div>
+        <h2>Where do the primes show up?</h2>
+        <div class="euler-domain">Euler's factorization.</div>
+        <div class="visual euler-visual">
+          <div id="eulerProduct" class="euler-intro-stage">
+            <div class="euler-reveals" hidden><span data-reveal hidden></span><span data-reveal hidden></span><span data-reveal hidden></span><span data-reveal hidden></span><span data-reveal hidden></span><span data-reveal hidden></span><span data-reveal hidden></span><span data-reveal hidden></span><span data-reveal hidden></span></div>
+            <div class="euler-series"><math><mi>ζ</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo></math> <span data-euler-term="1">1</span> + <span data-euler-term="2"><math displaystyle="true"><mfrac><mn>1</mn><msup><mn>2</mn><mi>s</mi></msup></mfrac></math></span> + <span data-euler-term="3"><math displaystyle="true"><mfrac><mn>1</mn><msup><mn>3</mn><mi>s</mi></msup></mfrac></math></span> + <span data-euler-term="4"><math displaystyle="true"><mfrac><mn>1</mn><msup><mn>4</mn><mi>s</mi></msup></mfrac></math></span> + <span data-euler-term="5"><math displaystyle="true"><mfrac><mn>1</mn><msup><mn>5</mn><mi>s</mi></msup></mfrac></math></span> + <span data-euler-term="6"><math displaystyle="true"><mfrac><mn>1</mn><msup><mn>6</mn><mi>s</mi></msup></mfrac></math></span> + ⋯</div>
+            <div class="euler-build">
+              <div class="euler-factors">
+                <div data-euler-at="2500"><span class="euler-math">(<span data-euler-choice="2-0">1</span> + <span data-euler-choice="2-1"><math displaystyle="true"><mfrac><mn>1</mn><msup><mn>2</mn><mi>s</mi></msup></mfrac></math></span> + <span data-euler-choice="2-2"><math displaystyle="true"><mfrac><mn>1</mn><msup><mn>4</mn><mi>s</mi></msup></mfrac></math></span> + ⋯)</span></div>
+                <div data-euler-at="2500"><span class="euler-math">× (<span data-euler-choice="3-0">1</span> + <span data-euler-choice="3-1"><math displaystyle="true"><mfrac><mn>1</mn><msup><mn>3</mn><mi>s</mi></msup></mfrac></math></span> + <math displaystyle="true"><mfrac><mn>1</mn><msup><mn>9</mn><mi>s</mi></msup></mfrac></math> + ⋯)</span></div>
+                <div data-euler-at="29500"><span class="euler-math">× (<span data-euler-choice="5-0">1</span> + <span data-euler-choice="5-1"><math displaystyle="true"><mfrac><mn>1</mn><msup><mn>5</mn><mi>s</mi></msup></mfrac></math></span> + <math displaystyle="true"><mfrac><mn>1</mn><msup><mn>25</mn><mi>s</mi></msup></mfrac></math> + ⋯)</span></div>
+              </div>
+              <div class="euler-examples">
+                <div data-euler-match="1" data-euler-start="6500" data-euler-choices="2-0 3-0">1 · 1 = 1</div>
+                <div data-euler-match="2" data-euler-start="11000" data-euler-choices="2-1 3-0"><math displaystyle="true"><mfrac><mn>1</mn><msup><mn>2</mn><mi>s</mi></msup></mfrac><mo>·</mo><mn>1</mn><mo>=</mo><mfrac><mn>1</mn><msup><mn>2</mn><mi>s</mi></msup></mfrac></math></div>
+                <div data-euler-match="3" data-euler-start="15500" data-euler-choices="2-0 3-1"><math displaystyle="true"><mn>1</mn><mo>·</mo><mfrac><mn>1</mn><msup><mn>3</mn><mi>s</mi></msup></mfrac><mo>=</mo><mfrac><mn>1</mn><msup><mn>3</mn><mi>s</mi></msup></mfrac></math></div>
+                <div data-euler-match="4" data-euler-start="20000" data-euler-choices="2-2 3-0"><math displaystyle="true"><mfrac><mn>1</mn><msup><mn>4</mn><mi>s</mi></msup></mfrac><mo>·</mo><mn>1</mn><mo>=</mo><mfrac><mn>1</mn><msup><mn>4</mn><mi>s</mi></msup></mfrac></math></div>
+                <div data-euler-match="6" data-euler-start="24500" data-euler-choices="2-1 3-1"><math displaystyle="true"><mfrac><mn>1</mn><msup><mn>2</mn><mi>s</mi></msup></mfrac><mo>·</mo><mfrac><mn>1</mn><msup><mn>3</mn><mi>s</mi></msup></mfrac><mo>=</mo><mfrac><mn>1</mn><msup><mn>6</mn><mi>s</mi></msup></mfrac></math></div>
+                <div data-euler-match="5" data-euler-start="32500" data-euler-choices="2-0 3-0 5-1"><math displaystyle="true"><mn>1</mn><mo>·</mo><mn>1</mn><mo>·</mo><mfrac><mn>1</mn><msup><mn>5</mn><mi>s</mi></msup></mfrac><mo>=</mo><mfrac><mn>1</mn><msup><mn>5</mn><mi>s</mi></msup></mfrac></math></div>
+              </div>
+            </div>
+            <div class="euler-result" hidden>
+              <div><math displaystyle="true"><mi>ζ</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo><munder><mo>∏</mo><mrow><mi>p</mi><mspace width="0.2em"/><mtext>prime</mtext></mrow></munder><mo>(</mo><mn>1</mn><mo>+</mo><mfrac><mn>1</mn><msup><mi>p</mi><mi>s</mi></msup></mfrac><mo>+</mo><mfrac><mn>1</mn><msup><mi>p</mi><mrow><mn>2</mn><mi>s</mi></mrow></msup></mfrac><mo>+</mo><mfrac><mn>1</mn><msup><mi>p</mi><mrow><mn>3</mn><mi>s</mi></mrow></msup></mfrac><mo>+</mo><mo>⋯</mo><mo>)</mo></math></div>
+              <p>Unique prime factorization gives each positive integer exactly once.</p>
+            </div>
+          </div>
+          <div class="staircase-controls" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <section class="slide series-slide formula-slide">
+        <div class="eyebrow">Act II · The zeta function</div>
+        <h2>Euler’s product</h2>
+        <div class="visual formula-stage euler-stage">
+          <div class="formula-line euler-identity"><math displaystyle="true"><mn>1</mn><mo>+</mo><mi>a</mi><mo>+</mo><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><mo>⋯</mo><mo>=</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>−</mo><mi>a</mi></mrow></mfrac></math></div>
+          <div class="formula-line formula-product" data-reveal hidden>
+            <math displaystyle="true"><mi>ζ</mi><mo>(</mo><mi>s</mi><mo>)</mo><mo>=</mo></math>
+            <span><math displaystyle="true"><mo>(</mo><mn>1</mn><mo>+</mo><mfrac class="prime-two"><mn>1</mn><msup><mn>2</mn><mi>s</mi></msup></mfrac><mo>+</mo><mfrac class="prime-two"><mn>1</mn><msup><mn>4</mn><mi>s</mi></msup></mfrac><mo>+</mo><mo>⋯</mo><mo>)</mo></math></span>
+            <span><math displaystyle="true"><mo>(</mo><mn>1</mn><mo>+</mo><mfrac class="prime-three"><mn>1</mn><msup><mn>3</mn><mi>s</mi></msup></mfrac><mo>+</mo><mfrac class="prime-three"><mn>1</mn><msup><mn>9</mn><mi>s</mi></msup></mfrac><mo>+</mo><mo>⋯</mo><mo>)</mo></math></span>
+            <span><math displaystyle="true"><mo>(</mo><mn>1</mn><mo>+</mo><mfrac class="prime-five"><mn>1</mn><msup><mn>5</mn><mi>s</mi></msup></mfrac><mo>+</mo><mfrac class="prime-five"><mn>1</mn><msup><mn>25</mn><mi>s</mi></msup></mfrac><mo>+</mo><mo>⋯</mo><mo>)</mo></math></span> ⋯
+          </div>
+          <div class="formula-line formula-product" data-reveal hidden>
+            = <span><math displaystyle="true"><mo>(</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>−</mo><msup class="prime-two"><mn>2</mn><mrow><mo>−</mo><mi>s</mi></mrow></msup></mrow></mfrac><mo>)</mo></math></span> <span><math displaystyle="true"><mo>(</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>−</mo><msup class="prime-three"><mn>3</mn><mrow><mo>−</mo><mi>s</mi></mrow></msup></mrow></mfrac><mo>)</mo></math></span> <span><math displaystyle="true"><mo>(</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>−</mo><msup class="prime-five"><mn>5</mn><mrow><mo>−</mo><mi>s</mi></mrow></msup></mrow></mfrac><mo>)</mo></math></span> ⋯
+          </div>
+          <div class="formula-line" data-reveal hidden><math displaystyle="true"><mo>=</mo><munder><mo>∏</mo><mrow><mi>p</mi><mspace width="0.2em"/><mtext>prime</mtext></mrow></munder><mfrac><mn>1</mn><mrow><mn>1</mn><mo>−</mo><msup><mi>p</mi><mrow><mo>−</mo><mi>s</mi></mrow></msup></mrow></mfrac></math></div>
+        </div>
+      </section>
+
+      <section class="slide series-slide formula-slide">
+        <div class="eyebrow">Act II · The zeta function</div>
+        <h2>Taking logarithms</h2>
+        <div class="visual formula-stage log-stage">
+          <div class="formula-line">
+            <span class="log-operator">log</span><math><mo>(</mo><mi>ζ</mi><mo>(</mo><mi>s</mi><mo>)</mo><mo>)</mo><mo>=</mo></math> <span class="log-rhs"><span class="log-product"><span class="log-operator log-source-operator">log</span><span class="log-source-paren">(</span><span class="log-source-symbol"><math displaystyle="true"><munder><mo>∏</mo><mrow><mi>p</mi><mspace width="0.2em"/><mtext>prime</mtext></mrow></munder></math></span> <span class="log-source-factor"><math displaystyle="true"><mfrac><mn>1</mn><mrow><mn>1</mn><mo>−</mo><msup><mi>p</mi><mrow><mo>−</mo><mi>s</mi></mrow></msup></mrow></mfrac></math></span><span class="log-source-paren">)</span></span><span data-reveal data-log-transform hidden><span class="log-target-symbol"><span class="log-symbol-glyph"><span class="log-sigma"><math displaystyle="true"><munder><mo>∑</mo><mrow><mi>p</mi><mspace width="0.2em"/><mtext>prime</mtext></mrow></munder></math></span><span class="log-pi" aria-hidden="true"><math displaystyle="true"><munder><mo>∏</mo><mrow><mi>p</mi><mspace width="0.2em"/><mtext>prime</mtext></mrow></munder></math></span></span></span> <span class="log-operator log-target-operator">log</span><span class="log-target-paren">(</span><span class="log-target-factor"><math displaystyle="true"><mfrac><mn>1</mn><mrow><mn>1</mn><mo>−</mo><msup><mi>p</mi><mrow><mo>−</mo><mi>s</mi></mrow></msup></mrow></mfrac></math></span><span class="log-target-paren">)</span></span></span>
+          </div>
+          <div class="formula-line" data-reveal hidden>
+            <math displaystyle="true"><mo>=</mo><munder><mo>∑</mo><mi>p</mi></munder><mo>(</mo><mfrac class="formula-accent"><mn>1</mn><msup><mi>p</mi><mi>s</mi></msup></mfrac><mrow class="formula-higher"><mo>+</mo><mfrac><mn>1</mn><mrow><mn>2</mn><msup><mi>p</mi><mrow><mn>2</mn><mi>s</mi></mrow></msup></mrow></mfrac><mo>+</mo><mfrac><mn>1</mn><mrow><mn>3</mn><msup><mi>p</mi><mrow><mn>3</mn><mi>s</mi></mrow></msup></mrow></mfrac><mo>+</mo><mo>⋯</mo></mrow><mo>)</mo></math>
+          </div>
+          <div class="formula-line" data-reveal hidden>What happens if <math><mi>s</mi><mo>=</mo><mn>1</mn></math>?</div>
+        </div>
+      </section>
+
+      <section class="slide series-slide formula-slide">
+        <div class="eyebrow">Act II · The zeta function</div>
+        <h2>Taking logarithms</h2>
+        <div class="visual formula-stage log-stage">
+          <div class="formula-line">
+            <span data-reveal hidden>∞ = </span><math><mi mathvariant="normal" class="log-operator">log</mi><mo>(</mo><mi>ζ</mi><mo>(</mo><mn>1</mn><mo>)</mo><mo>)</mo><mo>=</mo></math> <span class="formula-accent"><math displaystyle="true"><munder><mo>∑</mo><mi>p</mi></munder><mfrac><mn>1</mn><mi>p</mi></mfrac></math></span> +
+            <span class="formula-higher-group">
+              <span class="formula-higher"><math displaystyle="true"><munder><mo>∑</mo><mi>p</mi></munder><mo>(</mo><mfrac><mn>1</mn><mrow><mn>2</mn><msup><mi>p</mi><mn>2</mn></msup></mrow></mfrac><mo>+</mo><mfrac><mn>1</mn><mrow><mn>3</mn><msup><mi>p</mi><mn>3</mn></msup></mrow></mfrac><mo>+</mo><mo>⋯</mo><mo>)</mo></math></span>
+              <span class="formula-brace" data-reveal hidden>
+                <svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M1 1 C15 1 7 11 22 11 H86 C96 11 94 18 100 19 C106 18 104 11 114 11 H178 C193 11 185 1 199 1" />
+                </svg>
+                <span>&lt; ∞</span>
+              </span>
+            </span>
+          </div>
+          <div class="formula-line formula-accent" data-reveal hidden><math displaystyle="true"><munder><mo>∑</mo><mi>p</mi></munder><mfrac><mn>1</mn><mi>p</mi></mfrac><mo>=</mo><mo>∞</mo></math></div>
+        </div>
+      </section>
+
+      <section class="slide series-slide formula-slide">
+        <div class="eyebrow">Act II · The zeta function</div>
+        <h2>The reciprocal-prime sum</h2>
+        <div class="visual formula-stage">
+          <div class="formula-line formula-conclusion"><math displaystyle="true"><munder><mo>∑</mo><mi>p</mi></munder><mfrac><mn>1</mn><mi>p</mi></mfrac><mo>=</mo><mo>∞</mo></math></div>
+          <div class="formula-comparisons">
+            <span class="comparison-item">
+              <span data-reveal hidden><math displaystyle="true"><munder><mo>∑</mo><mi>n</mi></munder><mfrac><mn>1</mn><mi>n</mi></mfrac><mo>=</mo><mo>∞</mo></math></span>
+              <span class="comparison-caption" data-reveal hidden>Natural numbers are dense</span>
+            </span>
+            <span class="comparison-item">
+              <span data-reveal hidden><math displaystyle="true"><munder><mo>∑</mo><mi>n</mi></munder><mfrac><mn>1</mn><msup><mi>n</mi><mn>2</mn></msup></mfrac><mo>=</mo><mfrac><msup><mi>π</mi><mn>2</mn></msup><mn>6</mn></mfrac><mo>&lt;</mo><mo>∞</mo></math></span>
+              <span class="comparison-caption" data-reveal hidden>Perfect squares are sparse</span>
+            </span>
+          </div>
+          <div class="bridge-copy comparison-conclusion" data-reveal hidden>Zeta knows something about the density of the primes.</div>
+        </div>
+      </section>
+
+      <section class="slide series-slide formula-slide" id="primeCountingBridgeSlide">
+        <div class="eyebrow">Act II · The zeta function</div>
+        <h2>From Euler’s product to <math><mi>π</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></math></h2>
+        <div class="visual formula-stage prime-counting-bridge">
+          <div class="prime-counting-equations">
+            <div class="formula-line prime-sums-equation">
+              <math displaystyle="true"><mi mathvariant="normal">log</mi><mspace width="0.17em"/><mi>ζ</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo><munder class="bridge-prime-sum"><mo>∑</mo><mi>p</mi></munder><mrow class="bridge-inner-terms"><mo>(</mo><mfrac><mn>1</mn><msup><mi>p</mi><mi>s</mi></msup></mfrac><mo>+</mo><mfrac><mn>1</mn><mrow><mn>2</mn><msup><mi>p</mi><mrow><mn>2</mn><mi>s</mi></mrow></msup></mrow></mfrac><mo>+</mo><mo>⋯</mo><mo>)</mo></mrow></math>
+            </div>
+            <div class="formula-line prime-sums-equation" data-reveal hidden>
+              <math displaystyle="true"><mi mathvariant="normal">log</mi><mspace width="0.17em"/><mi>ζ</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo><munder class="bridge-prime-sum"><mo>∑</mo><mi>p</mi></munder><mrow class="bridge-inner-terms"><munder><mo>∑</mo><mrow><mi>k</mi><mo>≥</mo><mn>1</mn></mrow></munder><mfrac><mn>1</mn><mrow><mi>k</mi><msup><mi>p</mi><mrow><mi>k</mi><mi>s</mi></mrow></msup></mrow></mfrac></mrow></math>
+            </div>
+            <div class="bridge-note" data-reveal hidden>
+              With a little calculus, we can introduce the prime-counting function <math><mi>π</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></math>.
+            </div>
+            <div class="formula-line bridge-integral" data-reveal hidden>
+              <math displaystyle="true"><mi mathvariant="normal">log</mi><mspace width="0.17em"/><mi>ζ</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo><mi>s</mi><msubsup><mo>∫</mo><mn>1</mn><mo>∞</mo></msubsup><mfrac><mrow><mi>π</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><mrow><mi>x</mi><mo>(</mo><msup><mi>x</mi><mi>s</mi></msup><mo>−</mo><mn>1</mn><mo>)</mo></mrow></mfrac><mi>d</mi><mi>x</mi></math>
+            </div>
+            <div class="bridge-copy" data-reveal hidden>
+              Now <math><mi>π</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></math> and <math><mi>ζ</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo></math> are in the same equation!
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide series-slide formula-slide" id="poleZeroSlide">
+        <div class="eyebrow">Interlude · Poles and zeros</div>
+        <h2>Solving for <math><mi>π</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></math></h2>
+        <div class="visual formula-stage pole-zero-visual">
+          <div class="pole-zero-equation">
+            <span class="pole-zero-box" aria-hidden="true"></span>
+            <span><math><mi>π</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></math></span>
+            <span class="pole-zero-morph pole-zero-relation" id="poleZeroRelation">
+              <span class="pole-zero-source">=</span>
+              <span class="pole-zero-target" aria-hidden="true">≈</span>
+            </span>
+            <span class="pole-zero-morph pole-zero-pole" id="poleContribution">
+              <span class="pole-zero-source">[poles of <math><mi>ζ</mi></math>]</span>
+              <span class="pole-zero-target" aria-hidden="true"><math><mi mathvariant="normal">Li</mi><mo>(</mo><mi>x</mi><mo>)</mo></math></span>
+            </span>
+            <span>−</span>
+            <span class="pole-zero-morph pole-zero-zeros" id="zeroContribution">
+              <span class="pole-zero-source">[zeros of <math><mi>ζ</mi></math>]</span>
+              <span class="pole-zero-target" aria-hidden="true"><math displaystyle="true"><munder><mo>∑</mo><mi>ρ</mi></munder><mfrac><msup><mi>x</mi><mi>ρ</mi></msup><mrow><mi mathvariant="normal">log</mi><mspace width="0.17em"/><mi>x</mi></mrow></mfrac></math></span>
+            </span>
+          </div>
+          <div class="pole-zero-details">
+            <div class="pole-zero-pole-details">
+              <div class="pole-zero-note pole-zero-pole" data-reveal hidden>
+                <math displaystyle="true"><mi>ζ</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>+</mo><mfrac><mn>1</mn><mn>3</mn></mfrac><mo>+</mo><mo>⋯</mo><mo>=</mo><mo>∞</mo></math>
+              </div>
+              <div class="pole-zero-note pole-zero-pole" data-reveal hidden>
+                This gives a pole at <math><mi>s</mi><mo>=</mo><mn>1</mn></math>.
+              </div>
+              <div class="pole-zero-note pole-zero-pole" data-reveal hidden>
+                which contributes <math><mi mathvariant="normal">Li</mi><mo>(</mo><mi>x</mi><mo>)</mo></math>.
+              </div>
+            </div>
+            <span data-reveal hidden aria-hidden="true"></span>
+            <div class="pole-zero-zero-detail" data-reveal hidden>
+              <div>A zero at <math><mi>ρ</mi></math> contributes roughly</div>
+              <div class="pole-zero-zero-term" data-reveal hidden><math displaystyle="true"><mfrac><msup><mi>x</mi><mi>ρ</mi></msup><mrow><mi mathvariant="normal">log</mi><mspace width="0.17em"/><mi>x</mi></mrow></mfrac></math></div>
+            </div>
+            <span data-reveal hidden aria-hidden="true"></span>
+            <span id="poleZeroBoxBeat" data-reveal hidden aria-hidden="true"></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide series-slide complex-zeta-slide" id="complexZetaSlide">
+        <div class="eyebrow">Act III · Complex numbers</div>
+        <h2>Riemann’s insight: formalize this by allowing more numbers as inputs!</h2>
+        <div class="complex-zeta-equation" aria-live="polite"></div>
+        <div class="visual complex-zeta-visual">
+          <svg id="complexZetaPlane" viewBox="0 0 900 400" role="img" aria-label="A real number line expanding into the complex plane"></svg>
+        </div>
+        <div id="complexZetaReveals"></div>
+      </section>
+
+      <section class="slide series-slide zeta-grid-slide" id="zetaGridSlide">
+        <div class="eyebrow">Act III · Complex numbers</div>
+        <h2>The series only converges when <math><mi mathvariant="normal">Re</mi><mo>(</mo><mi>z</mi><mo>)</mo><mo>&gt;</mo><mn>1</mn></math>.</h2>
+        <div class="story-subtitle">Apply <math><mi>ζ</mi></math> to every point in this region.</div>
+        <span data-reveal hidden aria-hidden="true"></span>
+        <div class="story-subtitle grid-continuation-note" data-reveal hidden>It looks like these contours can be continued...</div>
+        <div class="visual zeta-grid-visual">
+          <svg id="zetaGrid" viewBox="0 0 900 440" role="img" aria-label="Complex plane with the region Re(z) greater than 1 highlighted"></svg>
+          <div class="staircase-controls" aria-label="Zeta grid animation controls">
+            <button id="zetaGridReplay" type="button">Replay</button>
+          </div>
+        </div>
+        <span data-reveal hidden></span>
+      </section>
+
+      <section class="slide series-slide story-slide" id="criticalZerosSlide">
+        <div class="eyebrow">Act III · Complex numbers</div>
+        <h2>Where does <math><mi>ζ</mi><mo>(</mo><mi>s</mi><mo>)</mo></math> equal zero?</h2>
+        <div class="story-subtitle">We find zeros on the vertical line <math><mi mathvariant="normal">Re</mi><mo>(</mo><mi>s</mi><mo>)</mo><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></math>.</div>
+        <div class="visual story-visual">
+          <svg id="criticalZerosPlot" viewBox="0 0 1000 420" role="img" aria-label="An input moves along the critical line while its zeta output traces a path through zero"></svg>
+          <div class="staircase-controls"><button id="criticalZerosReplay" type="button">Replay</button></div>
+        </div>
+        <span data-reveal hidden></span>
+      </section>
+
+      <section class="slide series-slide story-slide" id="zeroScaleSlide">
+        <div class="eyebrow">Act III · Complex numbers</div>
+        <h2>Why does the real part matter?</h2>
+        <div class="visual story-visual zero-scale-visual">
+          <div data-reveal hidden>
+            <div class="story-math zero-scale-equation">
+              <math class="zero-scale-original" displaystyle="true"><mi>π</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>≈</mo><mrow class="story-gold"><mi mathvariant="normal">Li</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><mo>−</mo><mrow class="story-purple"><munder><mo>∑</mo><mi>ρ</mi></munder><mfrac><msup><mi>x</mi><mi>ρ</mi></msup><mrow><mi mathvariant="normal">log</mi><mspace width="0.17em"/><mi>x</mi></mrow></mfrac></mrow></math>
+              <math class="zero-scale-replacement" displaystyle="true" aria-hidden="true"><mi>π</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>≈</mo><mrow class="story-gold"><mi mathvariant="normal">Li</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><mo>−</mo><mrow class="story-purple"><munder><mo>∑</mo><mi>ρ</mi></munder><mfrac><msup class="story-accent"><mi>x</mi><mi>a</mi></msup><mrow><mi mathvariant="normal">log</mi><mspace width="0.17em"/><mi>x</mi></mrow></mfrac></mrow></math>
+            </div>
+          </div>
+          <div data-reveal hidden>
+            <div class="story-math story-purple"><math><mi>ρ</mi><mo>=</mo><mi class="story-accent">a</mi><mo>+</mo><mi>b</mi><mi>i</mi></math></div>
+          </div>
+          <div class="zero-scale-steps story-math story-purple">
+            <span data-reveal hidden><math><mo stretchy="false" minsize="1.7em" maxsize="1.7em">|</mo><msup><mi>x</mi><mrow><mi class="story-accent">a</mi><mo>+</mo><mi>b</mi><mi>i</mi></mrow></msup><mo stretchy="false" minsize="1.7em" maxsize="1.7em">|</mo></math></span>
+            <span data-reveal hidden><math><mo>=</mo><mo stretchy="false" minsize="1.7em" maxsize="1.7em">|</mo><msup><mi>x</mi><mi class="story-accent">a</mi></msup><mspace width="0.17em"/><msup><mi>x</mi><mrow><mi>b</mi><mi>i</mi></mrow></msup><mo stretchy="false" minsize="1.7em" maxsize="1.7em">|</mo></math></span>
+            <span data-reveal hidden><math><mo>=</mo><mo stretchy="false" minsize="1.7em" maxsize="1.7em">|</mo><msup><mi>x</mi><mi class="story-accent">a</mi></msup><mspace width="0.17em"/><msup><mi>e</mi><mrow><mi>b</mi><mi>i</mi><mspace width="0.17em"/><mi mathvariant="normal">log</mi><mspace width="0.17em"/><mi>x</mi></mrow></msup><mo stretchy="false" minsize="1.7em" maxsize="1.7em">|</mo></math></span>
+            <span data-reveal hidden><math><mo>=</mo><msup class="story-accent"><mi>x</mi><mi>a</mi></msup></math></span>
+          </div>
+          <div data-reveal hidden>
+            <div class="story-math story-purple"><math displaystyle="true"><mo stretchy="false" minsize="1.7em" maxsize="1.7em">|</mo><mfrac><msup><mi>x</mi><mi>ρ</mi></msup><mrow><mi mathvariant="normal">log</mi><mspace width="0.17em"/><mi>x</mi></mrow></mfrac><mo stretchy="false" minsize="1.7em" maxsize="1.7em">|</mo><mo>=</mo><mfrac><msup class="story-accent"><mi>x</mi><mi>a</mi></msup><mrow><mi mathvariant="normal">log</mi><mspace width="0.17em"/><mi>x</mi></mrow></mfrac></math></div>
+          </div>
+          <span id="zeroScaleMorph" data-reveal hidden aria-hidden="true"></span>
+        </div>
+      </section>
+
+      <section class="slide series-slide story-slide" id="zeroBoundSlide">
+        <div class="eyebrow">Finale · The Riemann Hypothesis</div>
+        <h2>The zeta zeroes bound the error!</h2>
+        <div class="zero-bound-equation story-math">
+          <math displaystyle="true"><mi>π</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>≈</mo><mrow class="story-gold"><mi mathvariant="normal">Li</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>−</mo><mrow class="story-purple"><munder><mo>∑</mo><mi>ρ</mi></munder><mfrac><msup class="story-accent"><mi>x</mi><mi>a</mi></msup><mrow><mi mathvariant="normal">log</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></mfrac></mrow></math>
+        </div>
+        <div class="visual story-visual zero-bound-visual">
+          <div class="zero-bound-strip">
+            <div class="zero-bound-diagram">
+              <svg id="zeroBoundStrip" viewBox="0 0 300 320" role="img" aria-label="Critical strip with the region between 1 minus a and a shaded">
+                <text x="35" y="24" class="plot-title">Critical strip</text>
+                <rect id="zeroBoundRegion" y="40" height="225" fill="#c8b3f1" opacity=".18"></rect>
+                <line x1="55" y1="40" x2="55" y2="265" class="plot-axis"></line>
+                <line x1="245" y1="40" x2="245" y2="265" class="plot-axis"></line>
+                <line x1="150" y1="40" x2="150" y2="265" class="plot-axis" stroke-dasharray="6 6"></line>
+                <line id="zeroBoundLeft" y1="40" y2="265" stroke="#c8b3f1" stroke-width="2"></line>
+                <line id="zeroBoundRight" y1="40" y2="265" stroke="#c8b3f1" stroke-width="2"></line>
+                <line x1="35" y1="265" x2="265" y2="265" class="plot-axis"></line>
+                <text x="55" y="290" text-anchor="middle">0</text>
+                <g class="zero-bound-half" text-anchor="middle">
+                  <text x="150" y="280" class="plot-accent">1</text>
+                  <line x1="144" y1="284" x2="156" y2="284" stroke="#8ee3cf"></line>
+                  <text x="150" y="299" class="plot-accent">2</text>
+                </g>
+                <text x="245" y="290" text-anchor="middle">1</text>
+                <text x="265" y="313" text-anchor="end">Re(s)</text>
+                <text x="62" y="57">Im(s)</text>
+              </svg>
+              <input id="zeroBoundExponent" type="range" min="0.5" max="1" step="0.001" value="0.5">
+            </div>
+            <label for="zeroBoundExponent"><math><mi>a</mi><mo>=</mo></math> <span id="zeroBoundValue">0.500</span></label>
+          </div>
+          <div class="zero-bound-graph">
+            <svg id="zeroBoundPlot" viewBox="0 0 650 350" role="img" aria-label="Prime counting, the logarithmic integral, and the curve Li of x minus Li of x to the a"></svg>
+            <button id="zeroBoundShowPrimes" type="button">Show π(x)</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide series-slide story-slide rh-final-slide" id="rhClosingSlide">
+        <div class="eyebrow">Finale · The Riemann Hypothesis</div>
+        <h2>The Riemann Hypothesis</h2>
+        <div class="rh-final-statement">
+          <div class="rh-final-key"><math displaystyle="true"><mi>a</mi><mo>=</mo><mfrac class="story-accent"><mn>1</mn><mn>2</mn></mfrac></math></div>
+          <div>More precisely, every nontrivial zero of <math><mi>ζ</mi><mo>(</mo><mi>s</mi><mo>)</mo></math> has the form <span class="rh-final-form"><math displaystyle="true"><mi>s</mi><mo>=</mo><mfrac class="story-accent"><mn>1</mn><mn>2</mn></mfrac><mo>+</mo><mi>b</mi><mi>i</mi></math></span></div>
+        </div>
+        <div class="visual story-visual rh-final-visual">
+          <svg id="rhFinalPlot" viewBox="0 0 1000 360" role="img" aria-label="Animated graph of Li of x, Li of x minus Li of square root x, and the prime-counting staircase through 100,000"></svg>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bottom">
+      <button id="prev" type="button" aria-label="Previous slide">← Back</button>
+      <div class="progress" aria-hidden="true"><span id="bar"></span></div>
+      <button id="next" type="button">Next →</button>
+    </footer>
+  </div>
+
+  <script src="js/primes.js"></script>
+  <script src="js/zeta-values.js"></script>
+  <script src="js/complex-zeta.js"></script>
+  <script src="js/zeta-grid.js"></script>
+  <script src="js/storyboard.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/prime-line-animation.js"></script>
+  <script src="js/prime-staircase-animation.js"></script>
+  <script src="js/prime-prediction-animation.js"></script>
+  <script src="js/zero-bound.js"></script>
+  <script src="js/rh-final.js"></script>
+  <script src="js/series-animation.js"></script>
+</body>
+</html>
