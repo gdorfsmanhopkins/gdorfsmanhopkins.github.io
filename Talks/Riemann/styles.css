@@ -269,6 +269,22 @@ p { max-width: 760px; color: var(--muted); font-size: clamp(18px, 2vw, 24px); }
 .rh-final-key span, .rh-final-form span { color: var(--accent); }
 .rh-final-visual { margin-top: 16px; }
 .rh-final-visual svg { height: clamp(180px, calc(100dvh - 430px), 360px); }
+.thank-you-slide h2 { font-size: clamp(38px, 5vw, 64px); margin-bottom: clamp(20px, 3vh, 32px); }
+.thank-you-content { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: clamp(20px, 3vw, 40px); align-items: center; }
+.thank-you-graph { width: 100%; margin: 0; gap: 8px; }
+.thank-you-legend { display: flex; justify-content: center; gap: clamp(20px, 3vw, 38px); font: clamp(18px, 2vw, 24px)/1.4 Georgia, serif; }
+.thank-you-graph svg { display: block; width: 100%; height: auto; }
+.thank-you-graph svg text { fill: var(--muted); font: 16px system-ui, sans-serif; }
+.thank-you-graph svg .plot-grid { stroke: var(--line); stroke-width: 1; }
+.thank-you-graph svg .plot-axis { stroke: #71819b; stroke-width: 1.5; }
+.thank-you-graph svg .plot-line { fill: none; stroke-linejoin: round; }
+.thank-you-link { display: grid; justify-items: center; gap: 14px; text-align: center; font-size: clamp(18px, 1.9vw, 23px); }
+.thank-you-link a { color: var(--accent); font-size: clamp(13px, 1.25vw, 16px); overflow-wrap: anywhere; }
+.thank-you-link img { display: block; width: min(100%, clamp(200px, 40vh, 300px)); height: auto; padding: 16px; background: white; }
+@media (max-width: 650px) {
+  .thank-you-slide { max-height: 100%; overflow-y: auto; }
+  .thank-you-content { grid-template-columns: 1fr; }
+}
 @media (max-width: 650px) {
   .zero-bound-visual { grid-template-columns: minmax(0, 1fr); }
   .zero-bound-diagram { width: min(45%, calc(clamp(90px, (100dvh - 380px) * .34, 160px) * .9375)); }
